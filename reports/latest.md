@@ -1,9 +1,9 @@
-# NGX Dangote Daily Digest — 2026-11-30
+# NGX Dangote Daily Digest — 2026-12-02
 
 | Ticker | Company | Close (₦) | Change | % | Volume | Mkt cap | Trend |
 | ------ | ------- | --------: | -----: | -: | -----: | ------: | :---- |
-| DANGCEM | Dangote Cement | 1,323.00 | 0.00 | +0.00% | 306,351 | — | ▁▁▁▂▄▆▆▇▇███▆▆██████▆▆▆▆▆▆▆▆▆▆ |
-| DANGSUGAR | Dangote Sugar Refinery | 68.50 | 0.40 | +0.59% | 6,104,950 | — | ▃▄▄▄▄▄▅▅▅▅▃▁▂▁▁▁▁▁▁▁▇█████▅▅▅▆ |
-| NASCON | NASCON Allied Industries | 159.00 | 0.00 | +0.00% | 634,896 | — | ████████████████▃▃▃▃▃▃▃▃▃▃▁▁▁▁ |
+| DANGCEM | Dangote Cement | — | — | — | 24,239 | — | ▁▁▂▄▆▆▇▇███▆▆██████▆▆▆▆▆▆▆▆▆▆ |
+| DANGSUGAR | Dangote Sugar Refinery | 65.50 | -2.50 | -3.68% | 5,244,455 | — | ▄▄▄▄▄▅▅▅▅▃▁▂▁▁▁▁▁▁▁▇█████▅▅▅▆▂ |
+| NASCON | NASCON Allied Industries | — | — | — | 319,455 | — | ███████████████▃▃▃▃▃▃▃▃▃▃▁▁▁▁ |
 
 _Not financial advice. Data via NGX (~30-min delayed); verify before use._
