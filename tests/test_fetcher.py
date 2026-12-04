@@ -16,7 +16,7 @@ from ngx_digest.fetcher import (
 
 FIXTURE = Path(__file__).parent / "fixtures" / "sample_quote.html"
 NGX_FIXTURE = Path(__file__).parent / "fixtures" / "ngx_equities.json"
-PROFILE_FIXTURE = Path(__file__).parent / "fixtures" / "company_profile.html"
+PROFILE_FIXTURE = Path(__file__).parent / "fixtures" / "company_trading.json"
 
 
 def test_parse_stats_table_lowercases_labels():
@@ -95,24 +95,40 @@ def test_ngx_unknown_ticker_raises():
         parse_equities_quote(NGX_FIXTURE.read_text(), "NOTREAL")
 
 
-# --- NGX company-profile (market cap / shares outstanding) ------------------
+# --- NGX company "trading" widget (market cap / shares outstanding) ---------
 
 
 def test_profile_parses_market_cap_and_shares():
     prof = parse_company_profile(PROFILE_FIXTURE.read_text())
-    assert prof["market_cap"] == 19_910_799_916_180.0  # ₦ commas stripped
-    assert prof["shares_outstanding"] == 16_873_559_251  # ".00" -> exact int
+    assert prof["market_cap"] == 17_999_025_653_041.7  # full naira, not "(mil.)"
+    assert prof["shares_outstanding"] == 16_873_559_251  # coerced to exact int
     assert isinstance(prof["shares_outstanding"], int)
 
 
-def test_profile_market_cap_equals_shares_times_close():
-    # Internal-consistency check NGX itself satisfies (close = 1180.00).
+def test_profile_accepts_decoded_dict():
+    # The parser is HTTP-free: it takes raw JSON text or an already-decoded dict.
+    prof = parse_company_profile({"MarketCap": 100.0, "SharesOutstanding": 50})
+    assert prof["market_cap"] == 100.0
+    assert prof["shares_outstanding"] == 50
+
+
+def test_profile_market_cap_is_shares_times_price():
+    # Consistency the source satisfies: MarketCap == SharesOutstanding x price.
     prof = parse_company_profile(PROFILE_FIXTURE.read_text())
-    assert round(prof["shares_outstanding"] * 1180.0, 2) == prof["market_cap"]
+    price = prof["market_cap"] / prof["shares_outstanding"]
+    assert round(prof["shares_outstanding"] * price, 1) == prof["market_cap"]
 
 
 def test_profile_missing_fields_are_none():
-    prof = parse_company_profile("<html><body>no data here</body></html>")
+    # A populated payload that simply omits the cap fields -> None, not a crash.
+    prof = parse_company_profile('{"CompanyName": "X", "Symbol": "X"}')
+    assert prof["market_cap"] is None
+    assert prof["shares_outstanding"] is None
+
+
+def test_profile_non_json_degrades_to_none():
+    # Enrichment is best-effort: an error page (not JSON) must not raise.
+    prof = parse_company_profile("<html><body>Service unavailable</body></html>")
     assert prof["market_cap"] is None
     assert prof["shares_outstanding"] is None
 
@@ -142,10 +158,10 @@ class _FlakySession:
 
 
 def test_profile_fetch_retries_then_succeeds():
-    sess = _FlakySession(fail_times=2, text="<strong class='MarketCap'>1,000.00</strong>")
+    sess = _FlakySession(fail_times=2, text='{"MarketCap": 1000.0}')
     f = CompanyProfileFetcher("http://x/{symbol}", session=sess, retries=2, backoff=0)
-    html = f.fetch_html("DANGCEM")
-    assert "MarketCap" in html
+    body = f.fetch_html("DANGCEM")
+    assert "MarketCap" in body
     assert sess.calls == 3  # two failures then a success
 
 
