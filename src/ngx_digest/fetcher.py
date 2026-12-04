@@ -281,45 +281,59 @@ class NgxStatisticsFetcher(QuoteFetcher):
 
 
 # ---------------------------------------------------------------------------
-# NGX company-profile source (market cap / shares outstanding)
+# NGX company "trading" widget source (market cap / shares outstanding)
 # ---------------------------------------------------------------------------
-# The statistics endpoint above carries no market-cap figure. NGX's per-ticker
-# company-profile page does, server-rendered into <strong> tags with stable CSS
-# classes:
+# The statistics endpoint above carries no market-cap figure. NGX's company
+# pages used to server-render it into <strong class="MarketCap"> tags, but the
+# site was rebuilt to load those widgets client-side from a keyless WordPress
+# REST route instead. The per-ticker "trading" section returns clean JSON:
 #
-#   <strong class="MarketCap">19,910,799,916,180.00</strong>
-#   <strong class="SharesOutstanding">16,873,559,251.00</strong>
+#   GET https://ngxgroup.com/wp-json/ngx-data-widgets/v1/company/trading
+#         ?symbol=DANGCEM&directory=companydirectory
+#   -> {"MarketCap": 17999025653041.7, "SharesOutstanding": 16873559251, ...}
 #
-# It is keyless and one page per ticker. As a sanity check the source satisfies
-# MarketCap == SharesOutstanding x ClosePrice, so it agrees with the statistics
-# feed. Parsing stays HTTP-free for unit testing against a saved fixture.
+# Values are full naira / share counts (the page's "(mil.)" labels are a
+# display-time divide-by-1e6, not the raw API). As a sanity check the source
+# satisfies MarketCap == SharesOutstanding x current price. Parsing stays
+# HTTP-free for unit testing against a saved JSON fixture.
 
-# Our profile field -> CSS class the value is rendered under.
-_PROFILE_CLASS_MAP: dict[str, str] = {
+# Our profile field -> the JSON key that holds it.
+_PROFILE_FIELD_MAP: dict[str, str] = {
     "market_cap": "MarketCap",
     "shares_outstanding": "SharesOutstanding",
 }
 
 
-def parse_company_profile(html: str) -> dict[str, float | int | None]:
-    """Extract market cap / shares outstanding from a company-profile page."""
-    soup = BeautifulSoup(html, "html.parser")
+def parse_company_profile(payload: str | bytes | dict) -> dict[str, float | int | None]:
+    """Extract market cap / shares outstanding from a company "trading" payload.
 
-    def _text(css_class: str) -> str | None:
-        el = soup.select_one(f".{css_class}")
-        return el.get_text(strip=True) if el else None
+    Accepts the raw JSON text (or an already-decoded dict). Enrichment is
+    best-effort, so a payload that is not the expected JSON object degrades to
+    all-``None`` rather than raising.
+    """
+    empty: dict[str, float | int | None] = {"market_cap": None, "shares_outstanding": None}
+    if isinstance(payload, dict):
+        data: object = payload
+    else:
+        try:
+            data = json.loads(payload)
+        except (ValueError, TypeError):
+            return dict(empty)
+    if not isinstance(data, dict):
+        return dict(empty)
 
+    shares = _num(data.get(_PROFILE_FIELD_MAP["shares_outstanding"]))
     return {
-        "market_cap": _to_float(_text(_PROFILE_CLASS_MAP["market_cap"])),
-        "shares_outstanding": _to_int(_text(_PROFILE_CLASS_MAP["shares_outstanding"])),
+        "market_cap": _num(data.get(_PROFILE_FIELD_MAP["market_cap"])),
+        "shares_outstanding": int(round(shares)) if shares is not None else None,
     }
 
 
 class CompanyProfileFetcher:
-    """Fetches one NGX company-profile page per ticker for market-cap data.
+    """Fetches one NGX company "trading" widget payload per ticker for market cap.
 
     ``url_template`` must contain a ``{symbol}`` placeholder, e.g.
-    ``https://ngxgroup.com/exchange/data/company-profile/?symbol={symbol}&directory=companydirectory``.
+    ``https://ngxgroup.com/wp-json/ngx-data-widgets/v1/company/trading?symbol={symbol}&directory=companydirectory``.
     """
 
     def __init__(
