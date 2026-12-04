@@ -11,12 +11,12 @@ and renders a daily report (Markdown + HTML with sparkline charts).
 
 ## Tracked tickers
 
-| Ticker      | Company                     |
-| ----------- | --------------------------- |
-| `DANGCEM`   | Dangote Cement              |
-| `DANGSUGAR` | Dangote Sugar Refinery      |
-| `NASCON`    | NASCON Allied Industries    |
-| `DANGREF`   | Dangote Petroleum Refinery  |
+| Ticker      | Company                                             |
+| ----------- | --------------------------------------------------- |
+| `DANGCEM`   | Dangote Cement PLC                                  |
+| `DANGSUGAR` | Dangote Sugar Refinery PLC                          |
+| `NASCON`    | NASCON Allied Industries PLC                        |
+| `DANGREF`   | Dangote Petroleum Refinery and Petrochemicals FZE   |
 
 The Dangote Petroleum Refinery (`DANGREF`) listed in December 2026 and was added
 by uncommenting two lines in [`config/tickers.yaml`](config/tickers.yaml) — a

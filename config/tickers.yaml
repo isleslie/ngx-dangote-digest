@@ -32,10 +32,10 @@ summary:
 
 tickers:
   - symbol: DANGCEM
-    name: Dangote Cement
+    name: Dangote Cement PLC
   - symbol: DANGSUGAR
-    name: Dangote Sugar Refinery
+    name: Dangote Sugar Refinery PLC
   - symbol: NASCON
-    name: NASCON Allied Industries
+    name: NASCON Allied Industries PLC
   - symbol: DANGREF
-    name: Dangote Petroleum Refinery
+    name: Dangote Petroleum Refinery and Petrochemicals FZE
