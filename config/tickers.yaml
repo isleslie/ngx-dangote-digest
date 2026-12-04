@@ -1,8 +1,8 @@
 # Configuration for the NGX Dangote daily digest.
 #
-# The three publicly listed Dangote companies on the NGX. When the Dangote
-# Petroleum Refinery completes its planned IPO, add it under `tickers` and the
-# pipeline will pick it up with no code changes.
+# The four publicly listed Dangote companies on the NGX. The Dangote Petroleum
+# Refinery (DANGREF) listed in Dec 2026 and was added to `tickers` below with
+# no code changes — the pipeline picked it up from config alone.
 
 source:
   name: ngx-official-statistics
@@ -37,5 +37,5 @@ tickers:
     name: Dangote Sugar Refinery
   - symbol: NASCON
     name: NASCON Allied Industries
-  # - symbol: DANGREF            # uncomment once the refinery lists
-  #   name: Dangote Petroleum Refinery
+  - symbol: DANGREF
+    name: Dangote Petroleum Refinery
