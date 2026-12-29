@@ -1,10 +1,10 @@
-# NGX Dangote Daily Digest — 2026-12-23
+# NGX Dangote Daily Digest — 2026-12-24
 
 | Ticker | Company | Close (₦) | Change | % | Volume | Mkt cap | Trend |
 | ------ | ------- | --------: | -----: | -: | -----: | ------: | :---- |
-| DANGCEM | Dangote Cement PLC | 1,190.70 | 0.00 | +0.00% | 142,780 | ₦18.00T | ██████▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▁▁▁▁▁▁▁▁ |
-| DANGSUGAR | Dangote Sugar Refinery PLC | 68.15 | -0.55 | -0.80% | 4,404,107 | ₦1.38T | ▂▂▂▂▂▂▇█████▆▆▆▆▃▅▂▂▁▁▁▂▆▆▆▇▆▆ |
-| NASCON | NASCON Allied Industries PLC | 158.00 | 0.00 | +0.00% | 198,782 | ₦426.98B | ██▃▃▃▃▃▃▃▃▃▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ |
-| DANGREF | Dangote Petroleum Refinery and Petrochemicals FZE | 536.00 | 1.00 | +0.19% | 4,518,040 | ₦71.51T | █▆▄▄▁▁▁▁▁▁▂▂ |
+| DANGCEM | Dangote Cement PLC | 1,309.70 | 119.00 | +9.99% | 2,090,884 | ₦18.00T | █████▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▁▁▁▁▁▁▁▁▄ |
+| DANGSUGAR | Dangote Sugar Refinery PLC | 68.15 | 0.00 | +0.00% | 175,590 | ₦1.38T | ▂▂▂▂▂▇█████▆▆▆▆▃▅▂▂▁▁▁▂▆▆▆▇▆▆▆ |
+| NASCON | NASCON Allied Industries PLC | 158.00 | 0.00 | +0.00% | 536,038 | ₦426.98B | █▃▃▃▃▃▃▃▃▃▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ |
+| DANGREF | Dangote Petroleum Refinery and Petrochemicals FZE | 570.00 | 34.00 | +6.34% | 8,682,091 | ₦71.51T | █▆▄▄▁▁▁▁▁▁▂▂▅ |
 
 _Not financial advice. Data via NGX (~30-min delayed); verify before use._
